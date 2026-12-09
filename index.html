@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Eight evidence-led engineering pillars for coding-agent harnesses, with field guides to Freehand and Jev / System-One decision models.">
+  <meta name="description" content="A concise, high-level field summary of 2025–2026 coding-agent harness best practices, with measured results and links to primary sources.">
   <title>Coding-Agent Harness Best Practices</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
@@ -24,21 +24,14 @@
   </header>
   <div class="container" id="top">
     <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">01–08</span> Engineering field guide</p>
-        <h1 id="page-title">Coding-Agent Harness Best Practices</h1>
-        <p class="hero-deck">A synthesis of 2025–2026 academic benchmarks, lab engineering reports, and practitioner postmortems on what to add to a coding-agent harness, what to remove, and how to tell the difference.</p>
-        <p class="hero-meta">8 pillars <span aria-hidden="true">·</span> 35+ primary sources <span aria-hidden="true">·</span> Updated <time datetime="2026-12">Dec 2026</time></p>
-        <div class="hero-actions">
-          <a class="button primary" href="#impact">Read the impact ledger <span aria-hidden="true">↓</span></a>
-          <a class="button" href="#sources">Browse sources <span aria-hidden="true">↘</span></a>
-        </div>
+      <p class="eyebrow"><span aria-hidden="true">01–08</span> Engineering field guide</p>
+      <h1 id="page-title">Coding-Agent Harness Best Practices</h1>
+      <p class="hero-deck">Eight practical lessons for designing coding-agent harnesses, drawn from 2025–2026 benchmarks, engineering reports, and practitioner notes.</p>
+      <p class="hero-meta">8 pillars <span aria-hidden="true">·</span> 35+ primary sources <span aria-hidden="true">·</span> Updated <time datetime="2026-12">Dec 2026</time></p>
+      <div class="hero-actions">
+        <a class="button primary" href="#impact">Read the impact ledger <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#sources">Browse sources <span aria-hidden="true">↘</span></a>
       </div>
-      <aside class="hero-focus" aria-label="Featured chapters">
-        <p class="hero-focus-title">Two chapters in depth</p>
-        <a href="#p02"><span class="toc-num" aria-hidden="true">02</span><span><strong>Freehand</strong><small>Match scaffolding to model capability.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="#p06"><span class="toc-num" aria-hidden="true">06</span><span><strong>Introducing Jev</strong><small>Route narrow decisions before reaching for generation.</small></span><span aria-hidden="true">↗</span></a>
-      </aside>
     </section>
     <dl class="overview" aria-label="Guide at a glance">
       <div class="stat"><dt class="stat-label">Engineering pillars</dt><dd class="stat-value">8</dd></div>
@@ -52,11 +45,11 @@
         <p class="toc-title">On this page</p>
         <a class="toc-link" href="#impact"><span class="toc-num" aria-hidden="true">—</span><span>Measured impact ledger</span></a>
         <a class="toc-link" href="#p01"><span class="toc-num" aria-hidden="true">01</span><span>Cache and prefix discipline</span></a>
-        <a class="toc-link toc-feature" href="#p02"><span class="toc-num" aria-hidden="true">02</span><span>Freehand and model tiers</span></a>
+        <a class="toc-link" href="#p02"><span class="toc-num" aria-hidden="true">02</span><span>Freehand and model tiers</span></a>
         <a class="toc-link" href="#p03"><span class="toc-num" aria-hidden="true">03</span><span>Context and event-log memory</span></a>
         <a class="toc-link" href="#p04"><span class="toc-num" aria-hidden="true">04</span><span>Action spaces and batching</span></a>
         <a class="toc-link" href="#p05"><span class="toc-num" aria-hidden="true">05</span><span>Failure sorting and screening</span></a>
-        <a class="toc-link toc-feature" href="#p06"><span class="toc-num" aria-hidden="true">06</span><span>Introducing Jev / System-One</span></a>
+        <a class="toc-link" href="#p06"><span class="toc-num" aria-hidden="true">06</span><span>Jev / System-One routing</span></a>
         <a class="toc-link" href="#p07"><span class="toc-num" aria-hidden="true">07</span><span>Verification and sandboxing</span></a>
         <a class="toc-link" href="#p08"><span class="toc-num" aria-hidden="true">08</span><span>Software factories and evals</span></a>
         <a class="toc-link toc-last" href="#sources"><span class="toc-num" aria-hidden="true">—</span><span>Source directory</span></a>
@@ -155,163 +148,94 @@
       </section>
       <section class="chapter" id="p01" aria-labelledby="p01-title">
         <div class="section-heading"><span class="section-number" aria-hidden="true">01</span><div class="heading-copy"><h2 id="p01-title">Append-Only KV-Cache &amp; Prefix Discipline</h2><button class="copy-anchor" data-anchor="p01" type="button" aria-label="Copy link to pillar 01" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">Treat the provider-visible request prefix as a versioned interface. Cache hits depend on repeating that interface exactly, not on whether two requests mean the same thing.</p>
-        <h3>Freeze the prefix for an epoch</h3>
-        <p>At turn one, freeze <code>(tools, static_system, thinking/effort)</code> as sent to the provider. Mode toggles, matched rules, and memory writes become appended events, not edits to <code>system</code> or <code>tools</code>. Serialize schemas deterministically: sort keys in a structure such as <code>BTreeMap</code> and exclude timestamps, runtime flags, and machine-specific paths. If a prefix change is unavoidable, start a new epoch and record why.</p>
-        <p>Declare a fixed <code>mcp_search</code> and <code>mcp_call</code> pair at the start. Discovery returns deferred schemas inside <code>ToolResult</code>; invocation checks the resolved schema and capability at runtime rather than patching <code>req.tools</code>. Keep provider-native thinking blocks and signatures intact when adding mid-loop steering, subagent updates, or gate decisions as user messages.</p>
-        <h3>Measure what actually reaches the cache</h3>
-        <p>Keep opaque provider built-ins such as <code>google_search</code>, <code>web_search_preview</code>, <code>x_search</code>, and live-search flags out of multi-turn coding loops. Wrap web search in a harness-owned, isolated one-off request; return screened evidence as an ordinary tool result. This keeps a provider’s search-side request changes away from the main loop.</p>
-        <p>Hash the serialized prefix by provider and epoch; compare expected stability with reported cached-input tokens. Probe both a warm repeat and a repeat after more than 65 seconds to cross the minute rollover, looking for a cached ratio of at least 70% on a cacheable fixture. Stable local hashes with missed hits warrant provider investigation, including server-side mutations, vLLM DSML leakage into history, and Gated DeltaNet misses. Keep serving improvements distinct: TripleKV prefetches around tool duration, AgSpec retrieves speculative decoding context, and Callo addresses decoding after cache invalidation. None repairs a drifting client prefix.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>A permission toggle silently changes the tool list instead of the permission state.</li><li>Search or a memory write reinserts prose into the system prompt.</li><li>Cache health is measured only in rapid consecutive calls or by local hashes alone.</li></ul></details>
+        <p class="chapter-intro">Keep the beginning of each request stable so the provider can reuse its cached work across turns.</p>
+        <ul class="rule-list">
+          <li><strong>Freeze the prefix.</strong> Serialize instructions and tool schemas consistently, and start a new cache epoch when reasoning settings or other prefix fields must change. <a href="#ref-manus">Manus</a></li>
+          <li><strong>Append updates.</strong> Add steering, memory, and tool discovery as messages or results rather than rewriting system instructions or tool declarations mid-run. <a href="#ref-manus">Manus</a></li>
+          <li><strong>Isolate opaque tools.</strong> Keep provider built-ins that can change the prefix out of long coding loops; return screened search results from a separate call. <a href="#ref-tianren">Provider built-ins</a></li>
+          <li><strong>Measure actual cache hits.</strong> Compare provider-reported cached input on immediate and delayed repeats; a stable local hash is not proof of a hit. <a href="#ref-manus">Manus</a></li>
+        </ul>
         <div class="cite-row" aria-label="Pillar 01 citations"><a href="#ref-manus">Manus KV-cache</a><a href="#ref-tianren">Provider built-ins</a><a href="#ref-triplekv">TripleKV</a><a href="#ref-agspec">AgSpec</a><a href="#ref-callo">Callo</a></div>
       </section>
-      <section class="chapter featured" id="p02" aria-labelledby="p02-title">
-        <div class="section-heading"><span class="section-number" aria-hidden="true">02</span><div class="heading-copy"><p class="chapter-kicker">Deep dive · arXiv:2612.02442</p><h2 id="p02-title">Freehand, Tier-Adaptive Scaffolding &amp; Unhobbling Frontier Models</h2><button class="copy-anchor" data-anchor="p02" type="button" aria-label="Copy link to pillar 02" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">Freehand asks how much of a coding harness a capable model actually needs. Its reported results reverse by tier: a structured workflow that helps one model can hold back a stronger one.</p>
-        <h3>Crutch-to-cage reversal</h3>
-        <div class="table-wrap" role="region" aria-label="Crutch-to-cage reversal comparison" tabindex="0">
-          <table>
-            <caption>Crutch-to-cage reversal by model tier</caption>
-            <thead><tr><th scope="col">Model or tier</th><th scope="col">Winning setup</th><th scope="col">Reported accuracy difference</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>Structured preset over Freehand</td><td class="figure">+5.1 pp</td></tr>
-              <tr><th scope="row">Sonnet 5.5</th><td>Structured preset over Freehand</td><td class="figure">+6.7 pp</td></tr>
-              <tr><th scope="row">GPT-6 Sol</th><td>Structured preset over Freehand</td><td class="figure">+5.7 pp</td></tr>
-              <tr><th scope="row">GPT-6-astra, Opus 5.5, Gemini 4 Carbon</th><td>Freehand over first-party harnesses in 11/11 settings</td><td><span class="figure">+5.1 pp</span> on average; 49% lower cost, 17–62% faster</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Reinstating the heavy prompt and specialized tools on frontier models cut accuracy by 2.5–3.8 pp and inflated cost by 53–68%. These are paired benchmark results, not a rule that all capable models prefer the same interface. Promote a profile only after it wins on the endpoint’s own task mix.</p>
-        <h3>Four primitives, adapted for production</h3>
-        <ol class="rule-list">
-          <li><strong>Describe the environment, not the workflow.</strong> Use a roughly 200-word prompt covering the task, boundaries, available actions, and finish criteria. Within the same policy boundary, let the model choose between ordinary tools like <code>cat</code>, <code>grep</code>, and <code>python3</code> instead of banning them in prose.</li>
-          <li><strong>Offer one general command interface.</strong> A <code>bash(command, timeout_s?)</code> tool can cover most shell work. Allow higher configurable foreground timeouts within real deadlines and resource limits. Freehand reports that 300-second clamps drove 12–15× polling costs; long jobs should not require repeated model turns to check status.</li>
-          <li><strong>Show a one-line resource meter.</strong> Append <code>turn | context tokens | in (cached) out | cost | elapsed</code> per turn, with real ceilings and pacing intent. Report remaining capacity; do not manufacture a short soft countdown.</li>
-          <li><strong>Let the model request pruning, not rewrite history.</strong> Replace raw mutable <code>transcript.json</code> access through Bash with a validated <code>context_prune</code> checkpoint. Branch from the prior session head, keep provider thought signatures intact, and prohibit pruning from altering permissions, recorded denials, or audit history.</li>
-        </ol>
-        <aside class="callout"><strong>Minimal surface, fixed safety boundary.</strong> OS sandboxing, permissions, hard budgets, and deterministic finish gates apply in every profile. Fewer instructions are not fewer controls.</aside>
-        <h3>A profile per endpoint, not a default for every model</h3>
-        <p>Version a single <code>harness_profile</code> per endpoint: <code>freehand</code> for the smallest surface, <code>minimal</code> for targeted hints, <code>standard</code> for structured checkpoints, and <code>full</code> for workflows that demonstrably need more guidance. Compare model, profile, and task together. Keep a non-terminal <code>report_harness_issue</code> action so the agent can record repeat friction without aborting useful work.</p>
-        <p>Anthropic’s December 2026 unhobbling report cut more than 80% of the system prompt. Ritual verification (+23% cost), per-step review (+89%), mandatory org-chart subagents (+55%), and booster spam (+11%) were removable costs in that study. Handwritten reasoning scaffolds duplicated native interleaved thinking. An undersized 6K soft countdown resolved 41% of late-shift cases versus 100% at 40K; general <code>git</code> and SQL consumed about one-third of the output tokens of bespoke workflow tools.</p>
-        <h3>Audit the instructions that actually reach the model</h3>
-        <p>Run an offline prompt audit with a sub-100 ms target: flag booster spam, conflicting rules, repeated tool guidance, and growth beyond a 500-line <code>AGENTS.md</code> or <code>CLAUDE.md</code> cap. Keep the entry file much shorter where possible. Compute a <code>sha256</code> digest of the assembled instruction stack, including overlays and tool-supplied instructions; Hidden in Plain Sight found roughly 48% undocumented in its audit of 1,886 CLI releases.</p>
-        <p>Wavestone’s comparison of 11 harnesses describes seven core parts: loop, model adapter, tools, memory, safety, orchestration, and extensions. Give each a clear boundary before introducing a heavy framework or embeddings in the hot loop.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>A profile wins on a smaller model and is shipped to every endpoint without an ablation.</li><li>The model can rewrite history, budgets, or denial records through a shell tool.</li><li>Prompt audits look only at the checked-in file, not the assembled instruction stack.</li></ul></details>
-        <div class="cite-row" aria-label="Pillar 02 citations"><a href="#ref-freehand">Freehand</a><a href="#ref-unhobbling">Anthropic unhobbling</a><a href="#ref-hidden">Hidden in Plain Sight</a><a href="#ref-scaffold">The Scaffold Effect</a><a href="#ref-agents">Evaluating AGENTS.md</a><a href="#ref-wavestone">Wavestone anatomy</a><a href="#ref-cap">Instruction file cap</a></div>
+      <section class="chapter" id="p02" aria-labelledby="p02-title">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">02</span><div class="heading-copy"><h2 id="p02-title">Freehand &amp; Tier-Adaptive Scaffolding</h2><button class="copy-anchor" data-anchor="p02" type="button" aria-label="Copy link to pillar 02" hidden>Copy link</button></div></div>
+        <p class="chapter-intro">Give each model only the structure that improves its results on the tasks it actually handles.</p>
+        <ul class="rule-list">
+          <li><strong>Watch for the crutch-to-cage reversal.</strong> In Freehand’s benchmarks, structure helped some models but held back frontier models. <a href="https://arxiv.org/abs/2612.02442">arXiv:2612.02442</a></li>
+          <li><strong>Test profiles by model tier.</strong> Compare lean and structured variants on representative tasks rather than shipping one preset everywhere; keep the same runtime safeguards. <a href="#ref-scaffold">The Scaffold Effect</a></li>
+          <li><strong>Start with a short prompt and a sandboxed shell.</strong> Describe the goal, boundaries, and finish criteria without prescribing every step. <a href="#ref-freehand">Freehand</a> · <a href="#ref-unhobbling">Anthropic</a></li>
+          <li><strong>Show real resource ceilings.</strong> Report context, token use, cost, and elapsed time against enforced limits rather than a soft countdown. <a href="#ref-freehand">Freehand</a></li>
+          <li><strong>Prune through a validated checkpoint.</strong> Let <code>context_prune</code> shrink the working view without rewriting history, permissions, or denials. <a href="#ref-freehand">Freehand</a></li>
+        </ul>
+        <div class="cite-row" aria-label="Pillar 02 citations"><a href="#ref-freehand">Freehand</a><a href="#ref-unhobbling">Anthropic unhobbling</a><a href="#ref-hidden">Hidden in Plain Sight</a><a href="#ref-scaffold">The Scaffold Effect</a><a href="#ref-agents">Evaluating AGENTS.md</a></div>
       </section>
       <section class="chapter" id="p03" aria-labelledby="p03-title">
         <div class="section-heading"><span class="section-number" aria-hidden="true">03</span><div class="heading-copy"><h2 id="p03-title">Context Hygiene &amp; Event-Log-First Memory</h2><button class="copy-anchor" data-anchor="p03" type="button" aria-label="Copy link to pillar 03" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">Keep the evidence; shrink the view. A transcript, the current context window, and long-term memory have different retention and trust requirements.</p>
-        <h3>Mask before you summarize</h3>
-        <p>Batch masking at an epoch boundary around 55–60% context fill: deduplicate superseded reads and replace older bulky tool responses with spill pointers to the original evidence. Reserve costly LLM summarization for genuine pressure, such as 85%+ fill. Avoid a summary that simply truncates the head: it can sever tool links, constraints, and unresolved work all at once. Re-inject discovered MCP and deferred schemas at checkpoints without mutating the declared tool list.</p>
-        <p>Use provider-native <code>context_management</code> or <code>/responses/compact</code> when supported; treat opaque <code>encrypted_content</code> as provider state, not something to decode or regenerate. Record validated append-only tree checkpoints with parent references, preserved provider blocks, and recoverable approval and denial state.</p>
-        <h3>Use the raw event log as the source of truth</h3>
-        <p>Keep L2 as an immutable event stream in SQLite, with an FTS5 index using <code>porter unicode61</code> plus SQL for chronology, paths, and joins. Hatchery’s DolphinBench result favored the raw log over Mem0 and Graphon at a fraction of the cost; the report found a widening lead up to 10M tokens. MemoryTax describes the “Writer’s Ceiling”: even a strong reader cannot recover facts a weak writer discarded. Measure <code>memory_benefit - memory_tax</code>, including latency, token cost, and maintenance; some layers have negative net value.</p>
-        <p>Derived L0/L1 is useful when cross-document synthesis is the work. Anthropic’s Stainless experiments reported 61% vs. 53% for wiki plus search vs. search alone and 87% vs. 73% for multi-document mergers. Audit notes against raw transcripts. Follow a two-phase Codex/Anthropic pattern: propose small abstractions with a default to no-op, then use a stronger model to audit them against their evidence. Do not impose “record only failures” as a universal rule; it hurt Opus 4.7 and Opus 5 in the reported experiments.</p>
-        <h3>Bound the fast path and preserve provenance</h3>
-        <p>Keep L0 at no more than 200 lines and roughly 5K tokens, stable within a KV-cache epoch. Tag references with their git <code>HEAD</code> and recheck changed files before citing earlier findings. Propagate <code>trust_tier</code> from raw messages through derived notes; retrieval matches do not become trusted instructions. MemoryDojo and MemSecBench motivate poisoning tests. Support scoped <code>REDACT</code>/<code>TOMBSTONE</code> events, invalidate derived indexes and notes, and enforce authorized deletion across retained copies rather than relying on a hidden row.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>Only the generated summary survives compaction.</li><li>A retrieved note can grant permissions or override a newer repository fact.</li><li>Deleting the index entry leaves the same text in derived memory.</li></ul></details>
-        <div class="cite-row" aria-label="Pillar 03 citations"><a href="#ref-complexity">The Complexity Trap</a><a href="#ref-hatchery">Hatchery</a><a href="#ref-anthropic-memory">Components of Agent Memory</a><a href="#ref-memorytax-peng">MemoryTax · Peng</a><a href="#ref-memorytax-he">MemoryTax · He et al.</a><a href="#ref-codex">Codex memory and compaction</a><a href="#ref-memory-benchmarks">Clavia benchmarks</a><a href="#ref-memorydojo">MemoryDojo</a><a href="#ref-memsec">MemSecBench</a></div>
+        <p class="chapter-intro">Shrink what the model sees without losing the evidence needed to resume or audit the work.</p>
+        <ul class="rule-list">
+          <li><strong>Mask before summarizing.</strong> Replace old, bulky observations with pointers to the originals, and summarize only when masking is not enough. <a href="#ref-complexity">The Complexity Trap</a></li>
+          <li><strong>Search the event log first.</strong> Index raw evidence by text and time rather than letting a generated summary become the only record. <a href="#ref-hatchery">Hatchery</a> · <a href="#ref-memorytax-peng">MemoryTax</a></li>
+          <li><strong>Checkpoint compaction.</strong> Preserve unresolved work, approval state, and provider-managed context when compacting a session. <a href="#ref-codex">Codex compaction</a></li>
+          <li><strong>Make derived notes earn their keep.</strong> Measure retrieval quality and cost, verify notes against their sources, and never let recalled text override permissions. <a href="#ref-anthropic-memory">Anthropic</a> · <a href="#ref-memsec">MemSecBench</a></li>
+        </ul>
+        <div class="cite-row" aria-label="Pillar 03 citations"><a href="#ref-complexity">The Complexity Trap</a><a href="#ref-hatchery">Hatchery</a><a href="#ref-anthropic-memory">Components of Agent Memory</a><a href="#ref-memorytax-he">MemoryTax</a><a href="#ref-codex">Codex compaction</a></div>
       </section>
       <section class="chapter" id="p04" aria-labelledby="p04-title">
-        <div class="section-heading"><span class="section-number" aria-hidden="true">04</span><div class="heading-copy"><h2 id="p04-title">Crisp Action Spaces, Model-Adaptive Editing &amp; Programmatic Tool Batching</h2><button class="copy-anchor" data-anchor="p04" type="button" aria-label="Copy link to pillar 04" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">A tool should express one clear class of action. Too many overlapping interfaces make selection harder; too much raw output makes the next decision harder.</p>
-        <h3>Consolidate and specialize where it matters</h3>
-        <p>Start by consolidating 30+ overlapping tools toward about 12–14 distinct interfaces, for example <code>agent</code>, <code>memory</code>, and <code>read</code>/<code>batch_read</code>. Use <code>strict: true</code> guided-decoding schemas where supported, with typed variants and deterministic argument checks. Put instructions in one appropriate place; repeating tool descriptions in the system prompt makes the two contracts drift.</p>
-        <p>Evaluate Hashline anchors such as <code>L&lt;n&gt;#&lt;hash&gt;</code> for open-weight and local models. Resolve same-file multi-edits against the original snapshot and splice bottom-to-top. Support <code>insert_before</code> and <code>insert_after</code>, then emit updated anchors in post-edit diffs so a model need not reread just to get a new offset. For <code>apply_patch</code>, bound quadratic Levenshtein matching, reject stale buffers after hand edits, and report exactly which paths changed on partial application. Do not silently reinterpret a stale anchor.</p>
-        <h3>Run the data plumbing outside model context</h3>
-        <p>Programmatic Tool Calling, Cloudflare Code Mode, and Anthropic PTC illustrate the same move: batch calls and filter large MCP responses locally before returning a compact result. The cited PTC work reports 70–99% input-token savings in tested workflows. A policy-mediated <code>AF_UNIX</code> bridge and CLI helper can implement that pattern without an embedded JS/TS runtime. Authorize each underlying action, not just the batch, and preserve visible partial failures.</p>
-        <p>Keep read-only explorer contracts to at most 300 words with verifiable path and line citations. Shape test output around errors and panics: strip ANSI, fold passing noise, and retain surrounding failure lines. Simple head/tail slicing can drop the one stack frame or failing assertion the model needs.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>Three tool names encode the same operation with slightly different options.</li><li>A splice changes the meaning of later edits resolved from the same snapshot.</li><li>Batch code bypasses policy, or a filtered result hides partial failure.</li></ul></details>
+        <div class="section-heading"><span class="section-number" aria-hidden="true">04</span><div class="heading-copy"><h2 id="p04-title">Tool Interfaces, Editing &amp; Batching</h2><button class="copy-anchor" data-anchor="p04" type="button" aria-label="Copy link to pillar 04" hidden>Copy link</button></div></div>
+        <p class="chapter-intro">Make tools easy to choose and their results short enough to act on.</p>
+        <ul class="rule-list">
+          <li><strong>Give each tool one job.</strong> Consolidate overlapping operations, describe inputs in typed schemas, and validate arguments in the runtime. <a href="#ref-opendev">OpenDev</a></li>
+          <li><strong>Match the edit format to the model.</strong> Test patches and snapshot-anchored edits on the target model, and reject stale anchors rather than guessing. <a href="#ref-hashline">Hashline</a></li>
+          <li><strong>Batch outside model context.</strong> Let code combine calls and reduce bulky payloads, but authorize each underlying action and report any partial failures. <a href="#ref-code-mode">Cloudflare Code Mode</a></li>
+          <li><strong>Return evidence, not log dumps.</strong> Keep failing assertions, relevant excerpts, and references to the original output when filtering. <a href="#ref-bitter-tool">The Bitter Lesson of Tool Calling</a></li>
+        </ul>
         <div class="cite-row" aria-label="Pillar 04 citations"><a href="#ref-bitter-tool">The Bitter Lesson of Tool Calling</a><a href="#ref-code-mode">Cloudflare Code Mode</a><a href="#ref-hashline">Can Bölük · Hashline</a><a href="#ref-opendev">OpenDev</a><a href="#ref-pi">Armin Ronacher · Pi</a></div>
       </section>
       <section class="chapter" id="p05" aria-labelledby="p05-title">
-        <div class="section-heading"><span class="section-number" aria-hidden="true">05</span><div class="heading-copy"><h2 id="p05-title">Typed Failure Sorting, <code>MaxTokens</code> Gating &amp; Pre-Context Screening</h2><button class="copy-anchor" data-anchor="p05" type="button" aria-label="Copy link to pillar 05" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">An error string is not a retry policy. Permanent MCP faults dropped completion from 8.08 to 3.23 in the NeurIPS 2026 study, a 60% collapse that persisted from 20B to 120B models.</p>
-        <h3>Give failures a type and a next step</h3>
-        <p>Derive <code>ToolErrorClass</code> in deterministic middleware from exit codes, transport status, and policy decisions. Emit a header such as <code>[error_class=Transient retryable=true]</code>, followed by concrete runtime diagnostics: what failed, which evidence supports the class, and what the model can do next.</p>
-        <dl class="decision-list">
-          <div><dt><code>Transient</code></dt><dd>Retry only if the operation is allowlisted as idempotent and the retry budget permits it.</dd></div>
-          <div><dt><code>BadArguments</code></dt><dd>Return the offending field and validation rule; retry only after correction.</dd></div>
-          <div><dt><code>PermissionDenied</code> / <code>SandboxBlocked</code></dt><dd>Stop that action and surface the active policy; never turn a denial into route-around advice.</dd></div>
-          <div><dt><code>NeedsHuman</code></dt><dd>Suspend and ask the owner for the specific approval or missing input.</dd></div>
-          <div><dt><code>ToolOrCodeBug</code></dt><dd>Preserve evidence for repair instead of repeating the same call.</dd></div>
-        </dl>
-        <p>Treat MCP operations as non-idempotent by default for retries: no automatic replay without an allowlisted idempotency contract. Key doom-loop detection on the normalized action and stable diagnostic beyond the header so different errors of the same class do not collapse together. Short-circuit repeated permanent failures immediately. Treat <code>StopReason::MaxTokens</code> and <code>length</code> as delivery failure, not successful completion; retain the partial artifact and recover from a valid checkpoint or report the incomplete delivery.</p>
-        <h3>Screen untrusted material before serialization</h3>
-        <p>Rank search results without deleting the long tail. Select the top eight objective-relevant chunks of roughly 1,000 characters. Run one parallel fan-out over web, MCP, or CI payloads for access walls/CAPTCHAs and prompt injection. Replace flagged bodies with structured failure or redaction notices before entering context; a warning attached to the original body leaves the unsafe material visible to the model.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>A transient-looking string triggers a second write without an idempotency guarantee.</li><li>A truncated diff is labeled complete because the provider returned a final message.</li><li>The context contains the original flagged body plus a disclaimer.</li></ul></details>
+        <div class="section-heading"><span class="section-number" aria-hidden="true">05</span><div class="heading-copy"><h2 id="p05-title">Failure Sorting &amp; Input Screening</h2><button class="copy-anchor" data-anchor="p05" type="button" aria-label="Copy link to pillar 05" hidden>Copy link</button></div></div>
+        <p class="chapter-intro">Make retries, completion, and admission of untrusted inputs explicit runtime decisions.</p>
+        <ul class="rule-list">
+          <li><strong>Classify failures before routing them.</strong> Use exit codes, transport status, and policy results to distinguish transient faults, bad inputs, and denials. <a href="#ref-arindam">Typed middleware</a></li>
+          <li><strong>Retry only safe operations.</strong> Cap retries for transient faults on idempotent calls; do not replay writes by default or retry permanent failures. <a href="#ref-mcp-faults">MCP fault study</a></li>
+          <li><strong>Treat truncation as incomplete.</strong> A <code>MaxTokens</code> stop is not delivery; keep the partial artifact and resume from a valid checkpoint or report the failure. <a href="#ref-krusch">MaxTokens delivery failure</a></li>
+          <li><strong>Screen untrusted inputs before context.</strong> Replace flagged web, tool, or CI payloads with a notice rather than passing through the original body with a warning. <a href="#ref-miguel">Pre-context screening</a></li>
+        </ul>
         <div class="cite-row" aria-label="Pillar 05 citations"><a href="#ref-mcp-faults">NeurIPS MCP faults</a><a href="#ref-arindam">Typed middleware</a><a href="#ref-krusch">MaxTokens delivery failure</a><a href="#ref-miguel">Pre-context screening</a></div>
       </section>
-      <section class="chapter featured" id="p06" aria-labelledby="p06-title">
-        <div class="section-heading"><span class="section-number" aria-hidden="true">06</span><div class="heading-copy"><p class="chapter-kicker">Deep dive · System-One architecture</p><h2 id="p06-title">Introducing Jev / System-One Decision Models &amp; Selective Test-Time Scaling</h2><button class="copy-anchor" data-anchor="p06" type="button" aria-label="Copy link to pillar 06" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">Put a small decision model at a narrow branching point, not in charge of the loop. Jev is useful when the output is a typed choice, boolean, or score and the runtime can do something safe with uncertainty.</p>
-        <h3>Four buckets, one confidence cascade</h3>
-        <ol class="rule-list cascade">
-          <li><strong>Deterministic code.</strong> Resolve schema validity, budgets, explicit policy, and exact facts first. Hard denies and mandatory approvals terminate routing; confidence cannot override them.</li>
-          <li><strong>System-One.</strong> Use <code>Choice</code> for mutually exclusive routes, <code>Noul</code> for a single yes/no judgment, and <code>Score</code> for graded relevance. Reported calls run at about 100–250 ms and a fraction of a cent. Act only when confidence meets the per-action threshold (<code>≥</code>) and the action is allowed at that threshold.</li>
-          <li><strong>Generative LLM.</strong> Route a middle-band result or useful abstention to a larger model when the expected value justifies it. Treat its output as a recommendation and rerun deterministic safety combiners before proceeding.</li>
-          <li><strong>Human approval.</strong> Send policy-required, high-impact, or still-uncertain decisions to the owner with the smallest relevant evidence packet. Persist the wait without holding a model turn open.</li>
-        </ol>
-        <h3>Six high-leverage integration points</h3>
-        <div class="table-wrap" role="region" aria-label="Six Jev integration points" tabindex="0">
-          <table>
-            <caption>Where to insert a decision call</caption>
-            <thead><tr><th scope="col">Decision point</th><th scope="col">Input and handoff</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Safety &amp; permission</th><td>Replace a compound <code>is_destructive</code> judgment with four parallel, single-clause <code>Noul</code> questions in one call: <code>is_irreversible_destruction</code>, <code>is_obfuscated_destructive_payload</code>, <code>is_privilege_or_sandbox_escape</code>, and <code>is_secret_exfiltration</code>. Combine scores with <code>max</code> or flags with OR and respect deterministic <code>ask</code>/<code>deny</code> floors. A negative prediction is not permission.</td></tr>
-              <tr><th scope="row">Web, MCP &amp; CI-log gating</th><td>Rank all search results; fetch the top eight roughly 1,000-character objective chunks; fan out for access walls/CAPTCHAs and injection in one gate. Replace flagged bodies before context serialization. The <code>jev-1.14.0</code> report covers 4,610 runs: FRAMES top-1 went from 80.9% to 90.5%, fetch recall from 58.1% to 89.4% at about one-third of the tokens, with 0/300 false positives and 0.97–0.99 gate recall. Reported total run cost fell about 12% for about $0.0014 per task with no measured latency penalty.</td></tr>
-              <tr><th scope="row">Instant observation masking</th><td>Fan out single-clause relevance judgments via <code>Noul</code> over older bulky responses, then replace low-relevance material with spill pointers. One account reduced about 1M tokens to 86K in about one second without a generative rewrite. Preserve required context and evidence for rollback.</td></tr>
-              <tr><th scope="row">Mid-turn steering &amp; loop inspection</th><td>Classify a live message as <code>steer</code> or <code>queue</code>, deferring ambiguous cases. Detect semantic thrashing on lower-tier models; keep the detector off or shadow-only for frontier <code>freehand</code> profiles until there is measured benefit.</td></tr>
-              <tr><th scope="row">Unstructured error triage</th><td>Use the decider only when exit codes and HTTP status do not resolve ambiguous stderr. Runtime checks still decide whether the action is idempotent, retryable, and within budget.</td></tr>
-              <tr><th scope="row">Action-candidate tie-breaking</th><td>Rank deterministically pre-filtered candidates on inexpensive local models or a stuck turn. Mid-Harness supplies the sample–verify–act analogy; it is not evidence that Jev itself was tested in that paper.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3>Six mandatory schema and rollout rules</h3>
-        <ol class="rule-list">
-          <li><strong>Make abstention representable.</strong> Include an explicit <code>"other"</code> or <code>"none"</code> exit on every <code>Choice</code> question.</li>
-          <li><strong>Ask one clause per boolean.</strong> Split compound checks into parallel <code>Noul</code> questions and combine in code.</li>
-          <li><strong>Refer to exact fields.</strong> Backtick the serialized state field names in question text so there is no ambiguity about what to inspect.</li>
-          <li><strong>Precompute categorical state.</strong> Evaluate counts, dates, and thresholds in code before serialization. <code>jev-state</code> went from 74% to 100% accuracy in the cited example when numeric work became categorical labels.</li>
-          <li><strong>Pin the exact model.</strong> Use a tested version such as TypeSafe <code>jev-1.14.0</code>, never a floating <code>-latest</code>; revalidate when the schema or the model changes.</li>
-          <li><strong>Start in shadow mode.</strong> Compare with labeled outcomes before influencing routing. Track Expected Calibration Error (ECE), selective accuracy, and coverage at <code>≥ 0.85</code>, <code>≥ 0.90</code>, and <code>≥ 0.95</code> by action and failure type. Report the effect of abstentions; good accuracy on a tiny accepted subset is not broad readiness.</li>
-        </ol>
-        <aside class="callout"><strong>Keep escalation separate from authority.</strong> Log the decision schema, version, confidence band, and route. Log the actual allow, ask, or deny from the runtime separately, so calibration can change without changing who has permission.</aside>
-        <h3>Spend reasoning where it changes the result</h3>
-        <p>LangChain’s “Reasoning Sandwich” uses high effort for planning, hard debugging, and verification; use medium or low effort for routine edits. Make phase changes provider-cache-safe: use a separate call or declare a new epoch when effort changes the prefix. For local reasoners, set per-endpoint thinking-token caps before the loop starts. Compare against a no-decider baseline on final task success, tail latency, retry rate, and cost.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>A model score overrides an explicit denial, even on a fallback route.</li><li>A forced choice masks unknown cases or folds dates and arithmetic into a classification prompt.</li><li>A single aggregate threshold is shipped without shadow coverage or calibration by action.</li></ul></details>
+      <section class="chapter" id="p06" aria-labelledby="p06-title">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">06</span><div class="heading-copy"><h2 id="p06-title">Jev / System-One Decision Routing</h2><button class="copy-anchor" data-anchor="p06" type="button" aria-label="Copy link to pillar 06" hidden>Copy link</button></div></div>
+        <p class="chapter-intro">Use a small decision model for narrow choices and save expensive reasoning for cases where it can change the outcome.</p>
+        <ul class="rule-list">
+          <li><strong>Use a four-layer confidence cascade.</strong> Start with deterministic code, use Jev for narrow judgments, escalate uncertainty to a generative model, and defer unresolved or policy-gated cases to a human. <a href="#ref-buzzoni">@Mr_Buzzoni</a></li>
+          <li><strong>Split safety checks into four parallel clauses.</strong> Ask separate <code>Noul</code> yes/no questions about irreversible destruction, obfuscated destructive payloads, privilege or sandbox escape, and secret exfiltration. Combine the flags in code; never let a score override a runtime denial. <a href="#ref-buzzoni">System-One safety checks</a></li>
+          <li><strong>Filter before context.</strong> Rank web excerpts by relevance and screen them and retrieved spill content for access walls or injection; replace flagged bodies before the model sees them. <a href="#ref-miguel">@MiguelriosEN</a></li>
+          <li><strong>Mask observations immediately.</strong> Use parallel relevance checks to replace bulky, low-value observations with pointers to the evidence, without generating a summary. <a href="#ref-buzzoni">System-One masking</a></li>
+          <li><strong>Compute categories in code.</strong> Pass categorical <code>jev-state</code> rather than raw arithmetic or dates, and give every choice an explicit <code>"other"</code> exit. <a href="#ref-jev">Jev and jev-state</a></li>
+          <li><strong>Pin versions and calibrate in shadow mode.</strong> Test a fixed version such as <code>jev-1.14.0</code>; measure expected calibration error (ECE) and coverage by action before enabling routing. <a href="#ref-jev">TypeSafe Jev</a> · <a href="#ref-buzzoni">System-One calibration</a></li>
+        </ul>
         <div class="cite-row" aria-label="Pillar 06 citations"><a href="#ref-buzzoni">System-One confidence cascades</a><a href="#ref-miguel">Jev pre-context evaluation</a><a href="#ref-jev">TypeSafe Jev</a><a href="#ref-mid">Mid-Harness</a><a href="#ref-langchain">LangChain reasoning phases</a></div>
       </section>
       <section class="chapter" id="p07" aria-labelledby="p07-title">
-        <div class="section-heading"><span class="section-number" aria-hidden="true">07</span><div class="heading-copy"><h2 id="p07-title">Deterministic Verification, Sandboxing &amp; Durable Execution</h2><button class="copy-anchor" data-anchor="p07" type="button" aria-label="Copy link to pillar 07" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">Keep the runtime’s guarantees outside the authoring model. Give the agent evidence it can act on, without giving it authority to waive checks or extend permissions.</p>
-        <h3>Verify the outcome, not every tool call</h3>
-        <p>Rethinking Verification found an L3 independent external critic more effective than L1/L2 mid-run nudges, improving Terminal-Bench by 5.9–9.5 pp and SWE-bench Verified by 3.9–6.6 pp. Put deterministic format, lint, and required test checks at delivery. Compare with <code>git HEAD</code> for test weakening and broad error swallowing such as <code>except Exception: return {}</code>; treat a check failure as a block or require an explicit review.</p>
-        <p>Ramp’s Testo pattern uses throwaway behavioral probes against a running build to challenge its success path. Synthetic VCR replay fixtures constrain external nondeterminism; the report cites roughly 0.1% flakiness. Keep probes independent of the author, and reserve live tests for behavior that fixtures cannot establish.</p>
-        <h3>Apply the same boundary to every tool</h3>
-        <p>Constrain native Read and Edit as well as Bash. For macOS Seatbelt loopback isolation, the fail-closed takeaway from <code>CVE-2026-82533</code> is a positive-only <code>allow_localhost_ports</code> under <code>(deny default)</code>; do not allow wildcard <code>localhost:*</code> and try to subtract ports with denies. Test the effective policy for both allowed and disallowed cases.</p>
-        <p>Use OpenShell-inspired per-phase L7 method/path allowlists, host-side credential injection, and offline policy checks such as <code>sandbox lint</code>. You need not adopt a heavy K8s or TLS-MITM runtime to define scoped egress. Keep irreversible purge and delete actions outside LLM authority and gate them in a separate deterministic path. Following KiroCrew, compute security posture counts from the effective runtime configuration rather than prose claims.</p>
-        <h3>Make the loop durable</h3>
-        <p>Judgment Labs separates the Generator, Resolver, and Capabilities. Persist <code>WaitForHuman</code>, <code>SleepUntil</code>, and <code>WaitForCi</code> so a worker can suspend and resume safely. Fence every step with compare-and-swap against the session head and replay by idempotent <code>tool_call_id</code>; when outcome is unknown and a side effect is not safely replayable, reconcile instead of repeating it. Keep phase and capability changes in declarative profiles of one harness.</p>
-        <p>Active-time Stop hooks count work, not waiting. Exclude user waits, <code>sleep</code>, and CI watchers from the active budget while enforcing separate wall-clock and resource limits.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>The author decides whether its own failed check matters.</li><li>Bash is confined but native file and network tools inherit host access.</li><li>A resumed worker can advance a stale head or repeat an unconfirmed write.</li></ul></details>
-        <div class="cite-row" aria-label="Pillar 07 citations"><a href="#ref-verification">Rethinking Verification</a><a href="#ref-ramp">Ramp · Testo</a><a href="#ref-simon">Per-tool confinement</a><a href="#ref-seatbelt">CVE-2026-82533</a><a href="#ref-openshell">OpenShell policies</a><a href="#ref-judgment">Judgment Labs</a><a href="#ref-stop">Active-time Stop hooks</a><a href="#ref-kiro">KiroCrew</a></div>
+        <div class="section-heading"><span class="section-number" aria-hidden="true">07</span><div class="heading-copy"><h2 id="p07-title">Verification, Sandboxing &amp; Recovery</h2><button class="copy-anchor" data-anchor="p07" type="button" aria-label="Copy link to pillar 07" hidden>Copy link</button></div></div>
+        <p class="chapter-intro">Keep delivery checks, permissions, and recovery outside the model that writes the change.</p>
+        <ul class="rule-list">
+          <li><strong>Verify the outcome independently.</strong> Run required checks at delivery and use an independent critic where it helps; never let the author waive a failed check. <a href="#ref-verification">Rethinking Verification</a></li>
+          <li><strong>Test behavior directly.</strong> Use independent probes and replay fixtures for repeatable checks; reserve live tests for behavior fixtures cannot establish. <a href="#ref-ramp">Ramp’s Testo</a></li>
+          <li><strong>Enforce least privilege on every tool.</strong> Apply fail-closed file and network policies to native tools as well as the shell, and test both allowed and denied actions. <a href="#ref-simon">Per-tool confinement</a> · <a href="#ref-openshell">OpenShell</a></li>
+          <li><strong>Resume without repeating side effects.</strong> Persist waits and checkpoints, reject stale state on resume, and reconcile uncertain writes before trying again. <a href="#ref-judgment">Judgment Labs</a></li>
+        </ul>
+        <div class="cite-row" aria-label="Pillar 07 citations"><a href="#ref-verification">Rethinking Verification</a><a href="#ref-ramp">Ramp · Testo</a><a href="#ref-simon">Per-tool confinement</a><a href="#ref-openshell">OpenShell policies</a><a href="#ref-judgment">Judgment Labs</a></div>
       </section>
       <section class="chapter" id="p08" aria-labelledby="p08-title">
-        <div class="section-heading"><span class="section-number" aria-hidden="true">08</span><div class="heading-copy"><h2 id="p08-title">Production Software Factories, Evaluation Discipline &amp; Human-in-the-Loop</h2><button class="copy-anchor" data-anchor="p08" type="button" aria-label="Copy link to pillar 08" hidden>Copy link</button></div></div>
-        <p class="chapter-intro">Optimize for released, maintainable changes. More agents, more commits, or better proxy scores mean little if review queues grow and architecture gets harder to change.</p>
-        <h3>Give parallel work a topology</h3>
-        <p>Stripe’s Minions and Blueprints separate deterministic workflow-graph steps from model work and use a hard two-round CI retry cap. OpenAI’s Harness Engineering distinguishes inner (task), outer (repository feedback), and meta (harness improvement) loops. If multiple agents repeat a failure class, fix the harness or linter rather than patching every prompt. Keep a roughly 100-line TOC-style <code>AGENTS.md</code> and run continuous background cleanup sweeps. Symphony isolates ticket workspaces; Cursor’s FastRender delegates hierarchically and isolates crates instead of running lock-contended flat peer swarms.</p>
-        <p><a href="#ref-strongdm">StrongDM’s holdouts and Digital Twin Universe</a> move the evaluation contract outside the implementation. <a href="#ref-honk">Spotify Honk</a> vetoed drift on roughly 25% of candidates and reported the best return on horizontal migrations. Use Anthropic’s fresh-context, default-fail skeptic: give it evidence to approve, not the author’s rationale alone. <a href="#ref-ralph">Geoffrey Huntley’s Ralph</a> and Steve Yegge’s Beads externalize state so new sessions resume from durable artifacts without inheriting all prior reasoning.</p>
-        <h3>Calibrate the ruler before optimizing</h3>
-        <p>Meta-Harness found up to a sixfold gap on a fixed model with trace-driven harness optimization. Freeze case manifests and golden traces, attribute regressions to model, harness, and environment separately, and reserve unseen holdouts. As KiroCrew emphasizes, a calibrated ruler is a prerequisite, not a byproduct of producing more patches.</p>
-        <p>DuoDiscover uses per-target yardsticks, empirical noise <code>σ</code>, and continuous Kendall-<code>τ</code> fidelity checks on pairs separated by more than <code>2σ</code>. Report medians and lower confidence bounds (LCBs), not the best run. Recheck proxy rankings as patches accumulate: 41–45% of unmonitored proxies were invalidated within 15–19 edits. Use multi-round <code>brief</code>, <code>transfer</code>, and <code>combine</code> to pass findings between rounds, then validate combined changes on the real target. Ramp adapted routing with rolling latency and failure signals, reporting 30% lower spend, and resumed author–verifier fix loops rather than restarting from scratch.</p>
-        <h3>Wire the workflow back to a human</h3>
-        <p>Tejas Kumar recommends repository-wide work-in-progress caps and stale-worktree alarms. An Owner Decision Packet can fit five fields: the decision, why it is needed now, viable options, the recommendation with evidence, and the rollback or approval condition. The reported format resolved 19 of 21 decisions. Treat reversible Two-Way Doors differently from irreversible One-Way Doors, and hand off a “Try It” reproduction so the reviewer can judge behavior directly.</p>
-        <p>Watch for Yegge’s over-fencing trap: “the more agents I deploy, the more humans I need.” Dex Horthy describes architectural rot after three months as “slop with green tests.” Track commit-to-release conversion, scope drift, rollback rates, and maintainer review load. For a solo developer, time-box factory work against a release objective; harness tinkering can look productive while postponing the product.</p>
-        <details class="anti-pattern"><summary>Anti-pattern checklist</summary><ul><li>Agents share a checkout or can silently expand the ticket scope.</li><li>Optimization results report the best run or the proxy alone.</li><li>Commit count rises while releases, reviewer capacity, or architectural quality fall.</li></ul></details>
-        <div class="cite-row" aria-label="Pillar 08 citations"><a href="#ref-stripe">Stripe Minions &amp; Blueprints</a><a href="#ref-openai">OpenAI Harness Engineering</a><a href="#ref-symphony">Symphony</a><a href="#ref-fastrender">Cursor FastRender</a><a href="#ref-meta">Meta-Harness</a><a href="#ref-duo">DuoDiscover</a><a href="#ref-ramp">Ramp</a><a href="#ref-tejas">Tejas Kumar</a><a href="#ref-horthy">Dex Horthy</a><a href="#ref-yegge">Steve Yegge</a></div>
+        <div class="section-heading"><span class="section-number" aria-hidden="true">08</span><div class="heading-copy"><h2 id="p08-title">Software Factories, Evals &amp; Review</h2><button class="copy-anchor" data-anchor="p08" type="button" aria-label="Copy link to pillar 08" hidden>Copy link</button></div></div>
+        <p class="chapter-intro">Judge automation by maintainable changes that reach users, not by agent count or commit volume.</p>
+        <ul class="rule-list">
+          <li><strong>Isolate and bound parallel work.</strong> Give each task a separate checkout, keep workflow gates deterministic, and cap automated repair attempts. <a href="#ref-symphony">Symphony</a> · <a href="#ref-stripe">Stripe Minions</a></li>
+          <li><strong>Freeze the evaluation inputs.</strong> Keep stable cases and traces, reserve independent holdouts, and separate model, harness, and environment regressions. <a href="#ref-meta">Meta-Harness</a> · <a href="#ref-strongdm">StrongDM</a></li>
+          <li><strong>Check proxies against real outcomes.</strong> Report typical results and uncertainty, not the best run, and retest proxy metrics against the actual target as changes accumulate. <a href="#ref-duo">DuoDiscover</a></li>
+          <li><strong>Keep review within human capacity.</strong> Cap work in progress and hand the owner a recommendation, the evidence, and a way to try or roll back the change. <a href="#ref-tejas">Tejas Kumar</a></li>
+        </ul>
+        <div class="cite-row" aria-label="Pillar 08 citations"><a href="#ref-stripe">Stripe Minions &amp; Blueprints</a><a href="#ref-symphony">Symphony</a><a href="#ref-meta">Meta-Harness</a><a href="#ref-duo">DuoDiscover</a><a href="#ref-tejas">Tejas Kumar</a></div>
       </section>
       <section class="chapter" id="sources" aria-labelledby="sources-title">
         <div class="section-heading"><span class="section-number" aria-hidden="true">—</span><div class="heading-copy"><h2 id="sources-title">Source Directory</h2><button class="copy-anchor" data-anchor="sources" type="button" aria-label="Copy link to Source Directory" hidden>Copy link</button></div></div>

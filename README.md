@@ -1,8 +1,8 @@
 # Coding-Agent Harness Best Practices
 
-A zero-build editorial field guide to coding-agent harness design, drawing on 2025–2026 papers, engineering reports, and practitioner postmortems. It includes a measured impact ledger, a searchable source directory, and deep dives on Freehand and introducing Jev / System-One decision models.
+A concise, high-level summary of coding-agent harness best practices from 2025–2026, with links to primary sources, a measured impact ledger, and a searchable source directory.
 
-[Read the guide on GitHub Pages](https://hyungtae.github.io/harness-best-practices/).
+[Read the live guide](https://hyungt.ae/harness-best-practices/).
 
 ## Eight pillars
 
@@ -17,7 +17,7 @@ A zero-build editorial field guide to coding-agent harness design, drawing on 20
 
 ## Preview locally
 
-Run from the repository root, then open `localhost:8000` in a browser:
+Run from the repository root, then visit the address printed by the server:
 
 ```sh
 python3 -m http.server
